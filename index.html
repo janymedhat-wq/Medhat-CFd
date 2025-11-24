@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medhat's Aerospace Engineering Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+   <link rel="icon" type="image/x-icon" href="cat.jfif">
+
+
+
+    
+    <link rel="icon" type="image/x-icon" href="aerospace.png">
+    <!-- Import Google Fonts: Orbitron for headings, Lato for body and descriptions -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Lato:wght@400;700&display=swap">
+    <style>
+        /* Base styles and variables - LOCKED TO LIGHT AESTHETIC (White/Black Theme) */
+        :root {
+            --primary-font: 'Orbitron', sans-serif;
+            --secondary-font: 'Lato', sans-serif;
+            --text-color: #1a1a1a; /* Dark text (near black) */
+            --secondary-text-color: #6b7280; /* Muted dark grey */
+            --background-color: #ffffff; /* White background */
+            --accent-color: #1f2937; /* Dark Grey/Near Black for contrast (was bright blue) */
+            --hover-color: #ffffff; /* White text on dark hover background */
+            --hover-bg-color: #1f2937;
+            --border-color: #e5e7eb; /* Light grey border */
+            --card-bg-color: #f3f4f6; /* Off-white card background */
+            --card-hover-bg-color: #e5e7eb; /* Lighter grey hover */
+            --button-hover-bg-color: #374151; /* Dark grey button hover */
+        }
+
+        /* Basic reset and typography */
+        body {
+            font-family: var(--secondary-font);
+            color: var(--text-color);
+            background-color: var(--background-color);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            font-family: var(--primary-font);
+            font-weight: 700;
+            color: var(--accent-color);
+        }
+
+        /* --- General Section Styling --- */
+        .tech-section {
+            padding: 4rem 1rem;
+            text-align: center;
+        }
+
+        .gallery-section {
+            padding: 2rem 1rem 6rem 1rem;
+            text-align: center;
+        }
+
+        .tech-box, .gallery-box {
+            background-color: var(--card-bg-color);
+            border-radius: 1.5rem;
+            padding: 2.5rem 1.5rem;
+            /* Adjusted shadow for light theme */
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.03); 
+            border: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        /* Technology Stack Items */
+        .tech-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+            padding: 0.5rem;
+        }
+
+        .tech-item:hover {
+            transform: translateY(-5px) scale(1.05);
+            opacity: 0.9;
+        }
+
+        /* Gallery Project Card Styling */
+        .gallery-item {
+            background-color: var(--background-color);
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            transition: transform 0.2s, box-shadow 0.2s, background-color 0.3s;
+            display: flex;
+            flex-direction: column;
+            height: auto;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Thumbnail Image Style */
+        .project-thumbnail {
+            width: 100%;
+            height: 200px; /* Fixed height for thumbnails */
+            object-fit: cover; /* Cover the area, cropping if necessary */
+            border-bottom: 1px solid var(--border-color);
+            display: block;
+        }
+
+        /* Fallback for broken thumbnails */
+        .project-thumbnail.broken {
+            background-color: var(--card-hover-bg-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--secondary-text-color);
+            font-size: 0.8rem;
+            font-family: var(--secondary-font);
+            text-align: center;
+            padding: 1rem;
+            line-height: 1.2;
+        }
+        .project-thumbnail.broken::before {
+            content: "Aerospace Simulation Thumbnail Failed to Load";
+        }
+
+        .project-info {
+            padding: 1rem;
+            text-align: left;
+            border-top: 1px solid transparent; /* Keeps design clean */
+        }
+
+        /* Hover style for the 'Visit Site' button */
+        .visit-button {
+            /* Now uses the dark accent color */
+            background-color: var(--accent-color) !important;
+            /* Text is white on the dark button */
+            color: var(--hover-color) !important; 
+        }
+        .visit-button:hover {
+            opacity: 0.9;
+            box-shadow: 0 0 10px rgba(31, 41, 55, 0.3); /* Dark shadow on hover */
+            background-color: var(--button-hover-bg-color) !important;
+            color: var(--hover-color) !important;
+        }
+        /* End Gallery Styles */
+
+        /* Icon Styling */
+        .tech-icon-container {
+            width: 72px;
+            height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background-color: var(--background-color);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .tech-icon-img {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+            border-radius: 50%;
+            box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .tech-name {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-color);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        @media (max-width: 768px) {
+            .tech-section { padding: 2rem 0; }
+            .tech-box, .gallery-box { padding: 1.5rem 0.5rem; }
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#1d4ed8', /* Tailwind blue-700, though mostly overridden by vars */
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-7xl mx-auto relative">
+        <!-- Header -->
+        <header class="text-center mb-8 md:mb-12 pt-8">
+            <h1 class="text-4xl font-extrabold mb-2">Aerospace Engineering Projects & CFD Portfolio</h1>
+            <p class="text-xl text-gray-500" style="color: var(--secondary-text-color); font-family: var(--secondary-font);">Computational Fluid Dynamics (CFD), Flight Dynamics, and Structural Design for Aerial Vehicles.</p>
+        </header>
+
+        <!-- Core Technologies Section -->
+        <section id="tech" class="tech-section">
+            <div class="tech-box">
+                <div id="tech-grid" class="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-8 gap-6 sm:gap-8">
+                    <!-- Technology cards will be generated here by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Simulation Projects Section -->
+        <section id="website-gallery" class="gallery-section">
+            <h2 class="text-3xl font-extrabold mb-6">Computational Simulations 👇</h2>
+            <p class="text-lg mb-8" style="color: var(--secondary-text-color); font-family: var(--secondary-font);">10 showcases of advanced aerospace modeling, simulation, and analysis.</p>
+
+            <div class="gallery-box">
+                <!-- Responsive Grid for Gallery (10 Boxes) -->
+                <div id="gallery-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Aerospace project cards will be generated here by JS -->
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- JavaScript for logo generation and gallery generation -->
+    <script>
+        // --- Utility function for creating placeholder images ---
+        // Updated placeholder colors for the light theme: Dark text on light grey background
+        const placeholdLogo = (name) => `https://placehold.co/100x100/e5e7eb/1f2937?text=${name.replace(/[^A-Z]/g, '').slice(0, 3)}&font=lato`;
+        const projectThumbnail = (text) => `https://placehold.co/400x200/1f2937/f3f4f6?text=${text}&font=lato`; 
+
+        // --- Technology Data (16 Aerospace/HPC Logos) ---
+        const technologies = [
+            // Core Languages & HPC
+            { name: "Python", imageURL: "python.png", category: 'Language' },
+            { name: "C++", imageURL:"c++.png", category: 'Language' },
+            { name: "MATLAB/Simulink", imageURL: "matlab.gif", category: 'Modeling' },
+            { name: "OpenFoam", imageURL: "openfoam.png", category: 'CFD/FEA' },
+      ,
+
+            // CFD & FEA Tools
+       
+            { name: "Star-CCM+", imageURL: "star-cim.png", category: 'FEA' },
+
+            { name: "ROS", imageURL: "ros.png", category: 'Robotics' },
+
+            // Numerical & Infrastructure
+            { name: "NumPy/SciPy", imageURL: "nu.png", category: 'Numerical' },
+            { name: "Matplotlib", imageURL: "matplot.png", category: 'Visualization' },
+            { name: "MPI", imageURL: "mpi.jpg", category: 'Parallel' },
+            { name: "CUDA C++", imageURL: "cudacp.png", category: 'HPC' },
+            { name: "Git", imageURL: "git.png", category: 'Version Control' },
+            { name: "Docker", imageURL: "docker.png", category: 'Infra' },
+        ];
+
+        // --- Aerospace Project Data (10 Boxes) ---
+        const websiteProjects = [
+            // Project 1 
+            {
+                name: "Differential Casing Thermal Analysis",
+                url: "reports/casing_thermal.pdf",
+                description: "Performed transient thermal FEA on a differential casing to predict temperature distribution, thermal stress, and assess cooling efficiency under operational cycles.",
+                thumbnailURL: "simulations/casing.png"
+            },
+            // Project 2 
+            {
+                name: "Civil Vg Simulation",
+                url: "reports/gt_aero.pdf",
+                description: "By adjusting vanes, spoilers, or airflow channels, the VGS can optimize lift, reduce drag, and improve stability across different operating conditions. CFD analysis predicts pressure distribution, turbulence patterns, and vortex formation, enabling engineers to refine geometry and actuation strategies for maximum performance.",
+                thumbnailURL: "simulations/civil.png"
+            },
+            // Project 3 
+            {
+                name: "Jet Engine",
+                url: "reports/jet_engine_design.pdf",
+                description: "Conceptual design and cycle analysis of a civil turbofan engine, calculating specific thrust, thermal efficiency, and component performance.",
+                thumbnailURL: "simulations/jet.png"
+            },
+            // Project 4 
+            {
+                name: "SIMULATION OF TURBOJET",
+                url: "reports/turbojet_sim.pdf",
+                description: "Performed 1D and 2D numerical simulation of a turbojet engine cycle using MATLAB/Simulink to model thrust, fuel consumption, and performance under varying altitudes.",
+                thumbnailURL: "simulations/turbo.png"
+            },
+            // Project 5 
+            {
+                name: "Aerodynamics of Bulbasaur",
+                url: "reports/bulbasaur_aero.pdf",
+                description: "A playful application of CFD principles to analyze the drag and flow characteristics around the fictional creature Bulbasaur, comparing streamlined vs. bluff body profiles.",
+                thumbnailURL: "simulations/Bul.png"
+            },
+            // Project 6 
+            // {
+            //     name: "TURBO JET MOTORU TUHASAS",
+            //     url: "reports/tusas_turbojet.pdf",
+            //     description: "Detailed analysis of a high-bypass turbofan engine (similar to TF6000/TF10000) project, covering fan aerodynamics, compressor stability, and overall propulsion system integration.",
+            //     thumbnailURL: projectThumbnail("TUSAŞ Jet Project")
+            // },
+            // Project 7 
+            {
+                name: "Aeroelasticity Flutter Analysis",
+                url: "reports/flutter_analysis.pdf",
+                description: "Calculated the critical flutter speed (Vf) for a representative wing section using the doublet-lattice method and Nastran data.",
+                thumbnailURL: "simulations/flutter.png"
+            },
+            // --- NEW PROJECTS START HERE (Replacing Kalman Filter and ACS) ---
+            // Project 8 (NEW)
+            {
+                name: "Tesla Truck Simulation with TET Mesh",
+                url: "reports/tesla_truck_tet.pdf",
+                description: "CFD analysis of the Tesla Semi Truck using a Tetrahedral (TET) mesh to optimize aerodynamic efficiency, focusing on drag reduction and flow separation.",
+                thumbnailURL: "simulations/tesla.png"
+            },
+            // Project 9 (NEW)
+            {
+                name: "sports Car Aerodynamic Analysis.",
+                url: "reports/tesla_pump_3d.pdf",
+                description: "Aerodynamic analysis of a grand touring, 2+2 mid engine sportcar.Special attention is given to the interaction of aerodynamic elements, such as front splitters, side skirts, and active rear spoilers, to ensure efficient airflow management and optimal cooling for the mid-mounted engines.",
+                thumbnailURL: "simulations/sport.png"
+            },
+            // Project 10 (NEW)
+            {
+                name: "Linear Turbine Design & Analysis",
+                url: "reports/linear_tesla_turbine.pdf",
+                description: "A linear turbine engine in CFD simulation is modeled to analyze aerodynamic flow, pressure distribution, and thermal efficiency along its linear path. The simulation captures high-velocity gas interactions with turbine blades or channels, predicting thrust generation, energy conversion efficiency, and potential hotspots.",
+                thumbnailURL: "simulations/turbine.png"
+            },
+        ];
+
+        // --- UI Element Creation Functions ---
+
+        // Function to create a Technology Stack card
+        function createLogoCard(tech) {
+            const card = document.createElement('div');
+            card.className = 'tech-item';
+
+            const iconContainer = document.createElement('div');
+            iconContainer.className = 'tech-icon-container';
+
+            const img = document.createElement('img');
+            img.className = 'tech-icon-img';
+            img.src = tech.imageURL;
+            img.alt = `${tech.name} Logo`;
+
+            // Essential fallback for broken images
+            img.onerror = function() {
+                this.onerror = null;
+                this.src = placeholdLogo(tech.name);
+                this.classList.remove('tech-icon-img');
+                this.style.width = '72px';
+                this.style.height = '72px';
+                this.style.borderRadius = '0';
+            };
+
+            iconContainer.appendChild(img);
+
+            const name = document.createElement('p');
+            name.className = 'tech-name';
+            name.textContent = tech.name;
+
+            card.appendChild(iconContainer);
+            card.appendChild(name);
+            return card;
+        }
+
+        // Function to create a Simulation Project card with a thumbnail
+        function createGalleryCard(project) {
+            const card = document.createElement('div');
+            card.className = 'gallery-item';
+
+            card.title = `${project.name}: ${project.description} (Click to view details)`;
+
+            // 1. Thumbnail Image Area
+            const thumbnailImg = document.createElement('img');
+            thumbnailImg.className = 'project-thumbnail rounded-t-xl';
+            thumbnailImg.src = project.thumbnailURL;
+            thumbnailImg.alt = `Thumbnail for ${project.name}`;
+            thumbnailImg.loading = 'lazy'; // For performance
+
+            // Fallback for broken thumbnail images
+            thumbnailImg.onerror = function() {
+                this.onerror = null; // Prevent infinite loop
+                this.src = ''; // Clear broken image src
+                this.classList.add('broken'); // Add class for styling the fallback text
+            };
+
+            // 2. Project Info and Link
+            const infoDiv = document.createElement('div');
+            infoDiv.className = 'project-info';
+
+            const nameLink = document.createElement('a');
+            nameLink.href = project.url;
+            nameLink.target = '_blank';
+            nameLink.className = 'text-xl font-bold tracking-wider hover:underline block mb-2'
+            nameLink.style.fontFamily = 'var(--primary-font)';
+            nameLink.style.color = 'var(--accent-color)';
+            nameLink.textContent = project.name;
+            nameLink.setAttribute('role', 'link');
+
+            const descP = document.createElement('p');
+            descP.className = 'text-sm mb-4';
+            descP.style.color = 'var(--secondary-text-color)';
+            descP.style.fontFamily = 'var(--secondary-font)';
+            descP.textContent = project.description;
+
+            const visitButton = document.createElement('a');
+            visitButton.href = project.url;
+            visitButton.target = '_blank';
+            visitButton.className = 'visit-button inline-block px-4 py-2 text-xs font-semibold uppercase rounded-full transition-all duration-200'
+            visitButton.textContent = 'View Report \u2192';
+            visitButton.setAttribute('role', 'button');
+
+            infoDiv.appendChild(nameLink);
+            infoDiv.appendChild(descP);
+            infoDiv.appendChild(visitButton);
+
+            card.appendChild(thumbnailImg); // Add thumbnail first
+            card.appendChild(infoDiv);
+
+            return card;
+        }
+
+        // Initialize and setup handlers
+        document.addEventListener('DOMContentLoaded', () => {
+            const techGridContainer = document.getElementById('tech-grid');
+            const galleryGridContainer = document.getElementById('gallery-grid');
+
+            // 1. Logo Generation (Tech Stack - 16 Logos)
+            technologies.slice(0, 16).forEach(tech => {
+                techGridContainer.appendChild(createLogoCard(tech));
+            });
+
+            // 2. Gallery Generation (Aerospace Projects - 10 Boxes)
+            // Note: The array size is exactly 10, so slice is functionally redundant but kept for robustness.
+            websiteProjects.slice(0, 10).forEach(project => {
+                galleryGridContainer.appendChild(createGalleryCard(project));
+            });
+        });
+    </script>
+</body>
+</html>
